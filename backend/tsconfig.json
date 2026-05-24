@@ -9,10 +9,10 @@
     "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./",
     "incremental": true,
     "strict": true,
     "strictPropertyInitialization": false,
+    "types": ["node", "jest"],
     "skipLibCheck": true,
     "esModuleInterop": true
   }
