@@ -53,6 +53,6 @@ export class ReservationLog {
   @JoinColumn({ name: 'concert_id' })
   concert: Concert;
 
-  @CreateDateColumn({ name: 'created_at' })
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 }

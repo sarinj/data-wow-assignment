@@ -46,10 +46,10 @@ The frontend uses `http://localhost:3001/api` by default. To customize frontend 
 
 ```powershell
 cd frontend
-Copy-Item .env.example .env.local
+Copy-Item .env.example .env
 ```
 
-On macOS/Linux, use `cp .env.example .env.local` instead. Then update `frontend/.env.local` if needed:
+On macOS/Linux, use `cp .env.example .env` instead. Then update `frontend/.env` if needed:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3001/api
@@ -134,7 +134,7 @@ The API is documented with Swagger. After starting the backend, visit `http://lo
 
 If the dataset becomes massive or traffic grows, I would keep indexes on high-cardinality lookup and sort fields such as reservations.user_id, reservations.concert_id, and history pagination fields like reservation_logs.created_at. I would also make sure large lists use pagination so the API does not return too much data at once.
 
-Further improvements can include caching data that does not change often, such as concert lists, concert details, and dashboard summaries, so the system does not query the database every time. Frontend assets such as images, fonts, and public files can also be served through a CDN to improve loading speed.
+Further improvements can include caching data that does not change often, such as concert lists, concert details so the system does not query the database every time. Frontend assets such as images, fonts, and public files can also be served through a CDN to improve loading speed.
 
 ### 2. Concurrency Control / Race Condition
 

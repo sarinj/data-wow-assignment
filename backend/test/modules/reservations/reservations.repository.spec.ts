@@ -53,6 +53,10 @@ describe('ReservationsRepository', () => {
       'reservation.concert_id',
       'concertId',
     );
+    expect(queryBuilder.innerJoin).toHaveBeenCalledWith(
+      'reservation.concert',
+      'concert',
+    );
     expect(queryBuilder.where).toHaveBeenCalledWith(
       'reservation.user_id = :userId',
       { userId },
@@ -64,11 +68,15 @@ describe('ReservationsRepository', () => {
     expect(queryBuilder.andWhere).toHaveBeenCalledWith(
       'reservation.cancelled_at IS NULL',
     );
+    expect(queryBuilder.andWhere).toHaveBeenCalledWith(
+      'concert.deleted_at IS NULL',
+    );
   });
 
   function createQueryBuilder(rows: Array<{ concertId: string }>) {
     const queryBuilder = {
       select: jest.fn().mockReturnThis(),
+      innerJoin: jest.fn().mockReturnThis(),
       where: jest.fn().mockReturnThis(),
       andWhere: jest.fn().mockReturnThis(),
       getRawMany: jest.fn().mockResolvedValue(rows),

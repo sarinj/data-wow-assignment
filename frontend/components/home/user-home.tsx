@@ -12,17 +12,12 @@ import {
 } from "@/hooks/use-reservations-api"
 import { getApiErrorMessage } from "@/api/client"
 
-const LIST_PARAMS = {
-  page: 1,
-  limit: 100,
-}
-
 export function UserHome() {
-  const concertsQuery = useConcertsQuery(LIST_PARAMS)
+  const concertsQuery = useConcertsQuery()
   const activeConcertIdsQuery = useActiveReservationConcertIdsQuery()
 
   const reserveMutation = useReserveConcertMutation(() => {
-    toast.success("Reservation created.")
+    toast.success("Reservation successful.")
   })
 
   const cancelMutation = useCancelReservationMutation(() => {

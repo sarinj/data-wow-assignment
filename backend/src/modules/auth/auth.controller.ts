@@ -39,11 +39,11 @@ export class AuthController {
 
   @Public()
   @Post('login')
+  @HttpCode(HttpStatus.OK)
   @ApiEndpointDocs({
     summary: 'Log in with email and password',
     body: LoginDto,
     response: {
-      status: 'created',
       type: AuthResponseDto,
       description: 'Login succeeded and access token issued.',
     },

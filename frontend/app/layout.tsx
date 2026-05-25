@@ -11,8 +11,7 @@ const roboto = Roboto({
 })
 
 export const metadata: Metadata = {
-  title: "Brand Access Portal",
-  description: "Role-based home and administration access.",
+  title: "Datawow Assignment",
 }
 
 export default function RootLayout({

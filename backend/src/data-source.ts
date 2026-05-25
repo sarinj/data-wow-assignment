@@ -1,6 +1,8 @@
-import 'dotenv/config';
-
+import * as dotenv from 'dotenv';
 import { DataSource } from 'typeorm';
+
+dotenv.config({ path: '.env.local' });
+dotenv.config({ path: '.env', override: false });
 
 const isTsNode = __filename.endsWith('.ts');
 

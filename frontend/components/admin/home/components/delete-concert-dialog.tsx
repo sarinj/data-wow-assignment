@@ -31,7 +31,7 @@ export function DeleteConcertDialog({
     >
       <DialogContent
         showCloseButton={false}
-        className="max-h-64 min-w-105.5 rounded-[8px] bg-card p-6 text-center shadow-lg sm:max-w-90 sm:px-6 sm:py-6"
+        className="max-h-[calc(100svh-2rem)] w-[calc(100vw-2rem)] max-w-90 overflow-y-auto rounded-[8px] bg-card p-5 text-center shadow-lg sm:p-6"
       >
         <div className="mx-auto flex items-center justify-center rounded-full bg-danger">
           <CircleXIcon
@@ -46,7 +46,7 @@ export function DeleteConcertDialog({
           &quot;{concert.name}&quot;
         </DialogTitle>
 
-        <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3">
           <Button
             type="button"
             variant="outline"

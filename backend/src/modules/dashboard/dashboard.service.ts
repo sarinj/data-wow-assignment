@@ -20,11 +20,12 @@ export class DashboardService {
     const [totalSeats, reservedSeats, cancelledCount] = await Promise.all([
       this.concertsRepository.sum('totalSeats', {}),
       this.concertsRepository.sum('reservedSeats', {}),
-      this.reservationLogsRepository.count({
-        where: {
-          action: ReservationLogAction.CANCEL,
-        },
-      }),
+      this.reservationLogsRepository
+        .createQueryBuilder('log')
+        .innerJoin('log.concert', 'concert')
+        .where('log.action = :action', { action: ReservationLogAction.CANCEL })
+        .andWhere('concert.deleted_at IS NULL')
+        .getCount(),
     ]);
 
     return {

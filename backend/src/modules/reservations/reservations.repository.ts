@@ -36,11 +36,13 @@ export class ReservationsRepository {
     const rows = await this.repository
       .createQueryBuilder("reservation")
       .select("reservation.concert_id", "concertId")
+      .innerJoin("reservation.concert", "concert")
       .where("reservation.user_id = :userId", { userId })
       .andWhere("reservation.status = :status", {
         status: ReservationStatus.RESERVED,
       })
       .andWhere("reservation.cancelled_at IS NULL")
+      .andWhere("concert.deleted_at IS NULL")
       .getRawMany<{ concertId: string }>()
 
     return rows.map((row) => row.concertId)
