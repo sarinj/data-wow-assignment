@@ -46,7 +46,7 @@ export function LoginForm({
       onSubmit={form.handleSubmit(onSubmit)}
       className="flex w-full max-w-[402px] flex-col"
     >
-      <h1 className="mb-9 text-center text-[30px] font-bold leading-none text-foreground">
+      <h1 className="mb-8 text-center text-2xl font-bold leading-none text-foreground sm:mb-9 sm:text-[30px]">
         Login
       </h1>
       <FieldGroup className="gap-7">
@@ -55,7 +55,7 @@ export function LoginForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="text-xl font-normal">
+              <FieldLabel htmlFor={field.name} className="text-[20px]">
                 Email
               </FieldLabel>
               <InputGroup className="h-[38px] rounded-[3px] border-auth-input bg-card">
@@ -81,7 +81,10 @@ export function LoginForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="text-xl font-normal">
+              <FieldLabel
+                htmlFor={field.name}
+                className="text-base font-normal"
+              >
                 Password
               </FieldLabel>
               <PasswordInput
@@ -99,14 +102,14 @@ export function LoginForm({
 
       <Button
         type="submit"
-        className="mt-7 h-[47px] rounded-[3px] bg-brand-action text-lg font-bold text-brand-foreground hover:bg-brand-action/90"
+        className="mt-7 h-[47px] rounded-[3px] bg-brand-action text-[20px] font-bold text-brand-foreground hover:bg-brand-action/90 sm:text-lg"
         disabled={isLoading}
       >
         {isLoading && <Spinner data-icon="inline-start" />}
         Login as {selectedRole === ROLE.ADMIN ? "Administrator" : "User"}
       </Button>
 
-      <p className="mt-8 text-center text-[20px]">
+      <p className="mt-8 text-center text-base">
         Don&apos;t have an account?{" "}
         <Link
           href={`/signup?role=${selectedRole}`}

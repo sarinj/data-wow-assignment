@@ -110,7 +110,7 @@ export function AdminSidebar() {
             <SidebarMenuButton
               type="button"
               size="lg"
-              className="h-12 rounded-[5px] px-3 text-base font-normal sm:text-lg md:h-13.5 md:text-xl"
+              className="h-12 cursor-pointer rounded-[5px] px-3 text-base font-normal sm:text-lg md:h-13.5 md:text-xl"
               onClick={handleLogout}
             >
               <LogOutIcon data-icon="inline-start" />

@@ -48,7 +48,7 @@ export function SignupForm({
       onSubmit={form.handleSubmit(onSubmit)}
       className="flex w-full max-w-[402px] flex-col"
     >
-      <h1 className="mb-9 text-center text-[30px] font-bold leading-none text-foreground">
+      <h1 className="mb-8 text-center text-2xl font-bold leading-none text-foreground sm:mb-9 sm:text-[30px]">
         Sign Up
       </h1>
       <FieldGroup className="gap-7">
@@ -57,7 +57,10 @@ export function SignupForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="text-xl font-normal">
+              <FieldLabel
+                htmlFor={field.name}
+                className="text-base font-normal sm:text-xl"
+              >
                 Full name
               </FieldLabel>
               <InputGroup className="h-[38px] rounded-[3px] border-auth-input bg-card">
@@ -82,7 +85,10 @@ export function SignupForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="text-xl font-normal">
+              <FieldLabel
+                htmlFor={field.name}
+                className="text-base font-normal sm:text-xl"
+              >
                 Email
               </FieldLabel>
               <InputGroup className="h-[38px] rounded-[3px] border-auth-input bg-card">
@@ -108,7 +114,10 @@ export function SignupForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="text-xl font-normal">
+              <FieldLabel
+                htmlFor={field.name}
+                className="text-base font-normal sm:text-xl"
+              >
                 Password
               </FieldLabel>
               <PasswordInput
@@ -128,7 +137,10 @@ export function SignupForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="text-xl font-normal">
+              <FieldLabel
+                htmlFor={field.name}
+                className="text-base font-normal sm:text-xl"
+              >
                 Confirm Password
               </FieldLabel>
               <PasswordInput
@@ -146,7 +158,7 @@ export function SignupForm({
 
       <Button
         type="submit"
-        className="mt-7 h-[47px] rounded-[3px] bg-brand-action text-lg font-bold text-brand-foreground hover:bg-brand-action/90"
+        className="mt-7 h-[47px] rounded-[3px] bg-brand-action text-base font-bold text-brand-foreground hover:bg-brand-action/90 sm:text-lg"
         disabled={isLoading}
       >
         {isLoading && <Spinner data-icon="inline-start" />}

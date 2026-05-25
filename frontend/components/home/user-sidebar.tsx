@@ -83,7 +83,7 @@ export function UserSidebar() {
             <SidebarMenuButton
               type="button"
               size="lg"
-              className="h-12 rounded-none px-4 text-base font-normal sm:text-lg md:h-16.5 md:text-xl"
+              className="h-12 cursor-pointer rounded-none px-4 text-base font-normal sm:text-lg md:h-16.5 md:text-xl"
               onClick={handleLogout}
             >
               <LogOutIcon data-icon="inline-start" />

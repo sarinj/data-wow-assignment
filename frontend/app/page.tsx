@@ -27,13 +27,13 @@ const accessCards = [
 export default function Page() {
   return (
     <main>
-      <div className="bg-white p-10">
+      <div className="bg-white p-6 sm:p-8 md:p-10">
         <BrandMark />
       </div>
       <div className="min-h-screen bg-access-page px-8 py-10">
         <section className="mx-auto mt-23 flex w-full max-w-242.5 flex-col items-center">
           <div className="text-center">
-            <h1 className="text-[38px] font-bold leading-tight text-foreground">
+            <h1 className="text-[38px]  font-bold leading-tight text-foreground">
               Select Access Level
             </h1>
             <p className="mt-2 text-base text-foreground">
