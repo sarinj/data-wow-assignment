@@ -9,7 +9,7 @@ export function AdminHistory() {
 
   return (
     <section className="w-full min-w-0 px-4 py-6 sm:px-6 sm:py-8 md:px-7.5 md:py-13">
-      <div className="mx-auto w-full max-w-225.5 overflow-x-auto rounded-[3px] border border-[#8f8f8f] bg-card">
+      <div className="mx-auto w-full max-w-225.5 overflow-x-auto rounded-[3px] border border-table-border bg-card">
         <AdminHistoryTable
           logs={logs}
           isError={logsQuery.isError}

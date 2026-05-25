@@ -106,7 +106,7 @@ export function LoginForm({
         Login as {selectedRole === ROLE.ADMIN ? "Administrator" : "User"}
       </Button>
 
-      <p className="mt-8 text-center text-base">
+      <p className="mt-8 text-center text-[20px]">
         Don&apos;t have an account?{" "}
         <Link
           href={`/signup?role=${selectedRole}`}

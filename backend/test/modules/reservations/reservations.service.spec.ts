@@ -41,6 +41,7 @@ describe('ReservationsService', () => {
           provide: ReservationsRepository,
           useValue: {
             findUserHistory: jest.fn(),
+            findActiveConcertIdsByUser: jest.fn(),
             findAllHistory: jest.fn(),
           },
         },
@@ -228,6 +229,15 @@ describe('ReservationsService', () => {
       limit: 10,
       skip: 0,
     });
+  });
+
+  it('loads active concert IDs for the current user', async () => {
+    repository.findActiveConcertIdsByUser.mockResolvedValue([concertId]);
+
+    const result = await service.findActiveConcertIds(user);
+
+    expect(result).toEqual([concertId]);
+    expect(repository.findActiveConcertIdsByUser).toHaveBeenCalledWith(user.id);
   });
 
   it('maps admin reservation history with pagination', async () => {

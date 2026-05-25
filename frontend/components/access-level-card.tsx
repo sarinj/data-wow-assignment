@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react"
 import { ArrowRightIcon } from "lucide-react"
 import Link from "next/link"
 
-import { buttonVariants } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
@@ -26,7 +26,7 @@ export function AccessLevelCard({
   return (
     <Card
       className={cn(
-        "min-h-120 rounded-lg border-0 shadow-[0_12px_30px_rgba(15,23,42,0.08)]",
+        "min-h-120 rounded-lg border-0",
         featured ? "bg-brand text-brand-foreground" : "bg-card text-brand",
       )}
     >
@@ -54,20 +54,21 @@ export function AccessLevelCard({
         >
           {description}
         </p>
-        <Link
-          href={href}
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "mt-16 h-12 w-full max-w-74 rounded-[3px] text-lg font-bold",
-            {
-              "bg-brand-foreground text-brand hover:bg-brand-foreground/90":
-                featured,
-              "bg-brand text-brand-foreground hover:bg-brand/90": !featured,
-            },
-          )}
-        >
-          {cta}
-          <ArrowRightIcon data-icon="inline-end" />
+        <Link href={href}>
+          <Button
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-16 h-12 w-full max-w-74 rounded-[3px] text-lg font-bold",
+              {
+                "bg-brand-foreground text-brand hover:bg-white hover:text-brand":
+                  featured,
+                " bg-brand text-brand-foreground hover:bg-brand/90": !featured,
+              },
+            )}
+          >
+            {cta}
+            <ArrowRightIcon data-icon="inline-end" />
+          </Button>
         </Link>
       </CardContent>
     </Card>

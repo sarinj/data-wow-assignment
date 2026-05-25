@@ -26,13 +26,13 @@ export function ConcertCard({
   const isPending = isReservePending || isCancelPending
 
   return (
-    <Card className="min-w-0 gap-0 rounded-[5px] border border-[#d7d7d7] py-0 shadow-none ring-0">
+    <Card className="min-w-0 gap-0 rounded-[5px] border border-panel-border py-0 shadow-none ring-0">
       <CardHeader className="px-4 pt-5 pb-0 sm:px-6 md:px-[30px] md:pt-[31px]">
-        <CardTitle className="border-b border-[#d7d7d7] pb-4 text-2xl font-bold leading-tight text-brand-action sm:text-[30px] md:pb-[19px]">
+        <CardTitle className="border-b border-panel-border pb-4 text-2xl font-bold leading-tight text-brand-action sm:text-[30px] md:pb-[19px]">
           {concert.name}
         </CardTitle>
       </CardHeader>
-      <CardContent className="px-4 pt-4 pb-5 sm:px-6 md:px-[30px] md:pt-[20px] md:pb-[31px]">
+      <CardContent className="px-4 pt-4 pb-5 sm:px-6 md:px-[30px] md:pt-5 md:pb-[31px]">
         <p className="max-w-[795px] text-base leading-7 text-foreground sm:text-lg md:text-xl md:leading-[1.42]">
           {concert.description}
         </p>
@@ -46,9 +46,9 @@ export function ConcertCard({
           <Button
             type="button"
             className={cn(
-              "h-[48px] w-full rounded-[3px] text-lg font-bold text-brand-foreground sm:w-[124px]",
+              "h-12 w-full rounded-[3px] text-lg font-bold text-brand-foreground sm:w-[124px]",
               isReserved
-                ? "bg-[#ff5f62] hover:bg-[#ff5f62]/90"
+                ? "bg-reservation-cancel hover:bg-reservation-cancel/90"
                 : "bg-brand-action hover:bg-brand-action/90",
             )}
             disabled={isPending}

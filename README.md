@@ -124,6 +124,10 @@ Backend variables are defined in `backend/.env.example`.
 
 The API is documented with Swagger. After starting the backend, visit `http://localhost:3001/api/docs` to explore all endpoints, request/response schemas, and try them out.
 
+## Notes
+
+- All registered users can switch between User and Admin roles
+
 ## Bonus Tasks: Theory & Strategy
 
 ### 1. Performance Optimization

@@ -97,6 +97,10 @@ export class ReservationsService {
     );
   }
 
+  async findActiveConcertIds(user: AuthenticatedUser): Promise<string[]> {
+    return this.reservationsRepository.findActiveConcertIdsByUser(user.id);
+  }
+
   async findAllHistory(
     query: PaginationQueryDto,
   ): Promise<ApiResponseDto<ReservationLogResponseDto[]>> {

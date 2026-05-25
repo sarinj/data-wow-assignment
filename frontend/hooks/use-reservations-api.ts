@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   cancelReservationRequest,
   listAdminReservationsRequest,
+  listActiveReservationConcertIdsRequest,
   listMyReservationsRequest,
   reserveConcertRequest,
 } from "@/api/reservation/reservation.api"
@@ -17,6 +18,8 @@ export const reservationQueryKeys = {
   all: ["reservations"] as const,
   mine: (params: PaginationParams = {}) =>
     [...reservationQueryKeys.all, "mine", params] as const,
+  activeConcertIds: () =>
+    [...reservationQueryKeys.all, "active-concert-ids"] as const,
   admin: (params: PaginationParams = {}) =>
     [...reservationQueryKeys.all, "admin", params] as const,
 }
@@ -25,6 +28,13 @@ export function useMyReservationsQuery(params: PaginationParams = {}) {
   return useQuery<ApiResponse<Reservation[]>>({
     queryKey: reservationQueryKeys.mine(params),
     queryFn: () => listMyReservationsRequest(params),
+  })
+}
+
+export function useActiveReservationConcertIdsQuery() {
+  return useQuery<string[]>({
+    queryKey: reservationQueryKeys.activeConcertIds(),
+    queryFn: () => listActiveReservationConcertIdsRequest(),
   })
 }
 

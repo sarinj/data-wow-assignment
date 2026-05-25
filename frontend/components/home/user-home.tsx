@@ -6,12 +6,11 @@ import { ConcertCard } from "@/components/home/concert-card"
 import { StateCard } from "@/components/home/state-card"
 import { useConcertsQuery } from "@/hooks/use-concerts-api"
 import {
+  useActiveReservationConcertIdsQuery,
   useCancelReservationMutation,
-  useMyReservationsQuery,
   useReserveConcertMutation,
 } from "@/hooks/use-reservations-api"
 import { getApiErrorMessage } from "@/api/client"
-import type { Reservation } from "@/api/reservation/interface"
 
 const LIST_PARAMS = {
   page: 1,
@@ -20,7 +19,7 @@ const LIST_PARAMS = {
 
 export function UserHome() {
   const concertsQuery = useConcertsQuery(LIST_PARAMS)
-  const reservationsQuery = useMyReservationsQuery(LIST_PARAMS)
+  const activeConcertIdsQuery = useActiveReservationConcertIdsQuery()
 
   const reserveMutation = useReserveConcertMutation(() => {
     toast.success("Reservation created.")
@@ -30,11 +29,7 @@ export function UserHome() {
     toast.success("Reservation cancelled.")
   })
 
-  const activeReservations = new Map(
-    (reservationsQuery.data?.data ?? [])
-      .filter(isActiveReservation)
-      .map((reservation) => [reservation.concertId, reservation]),
-  )
+  const activeConcertIds = new Set(activeConcertIdsQuery.data ?? [])
 
   function handleReserve(concertId: string) {
     reserveMutation.mutate(concertId, {
@@ -51,9 +46,9 @@ export function UserHome() {
   return (
     <section className="w-full min-w-0 px-4 py-6 sm:px-6 sm:py-8 md:px-7.5 md:py-12.5">
       <div className="mx-auto flex w-full max-w-280 flex-col gap-4 md:gap-4.5">
-        {concertsQuery.isLoading || reservationsQuery.isLoading ? (
+        {concertsQuery.isLoading || activeConcertIdsQuery.isLoading ? (
           <StateCard>Loading concerts...</StateCard>
-        ) : concertsQuery.isError || reservationsQuery.isError ? (
+        ) : concertsQuery.isError || activeConcertIdsQuery.isError ? (
           <StateCard>
             Could not load concerts. Please refresh and try again.
           </StateCard>
@@ -62,7 +57,7 @@ export function UserHome() {
             <ConcertCard
               key={concert.id}
               concert={concert}
-              isReserved={activeReservations.has(concert.id)}
+              isReserved={activeConcertIds.has(concert.id)}
               isReservePending={
                 reserveMutation.isPending &&
                 reserveMutation.variables === concert.id
@@ -81,8 +76,4 @@ export function UserHome() {
       </div>
     </section>
   )
-}
-
-function isActiveReservation(reservation: Reservation) {
-  return reservation.status === "RESERVED" && !reservation.cancelledAt
 }

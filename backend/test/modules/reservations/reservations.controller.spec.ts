@@ -65,6 +65,7 @@ describe('Reservation controllers', () => {
             reserve: jest.fn(),
             cancel: jest.fn(),
             findMine: jest.fn(),
+            findActiveConcertIds: jest.fn(),
             findAllHistory: jest.fn(),
           },
         },
@@ -116,6 +117,15 @@ describe('Reservation controllers', () => {
 
     expect(result).toBe(response);
     expect(service.findMine).toHaveBeenCalledWith(user, { page: 1, limit: 10 });
+  });
+
+  it('lists active reserved concert IDs for the current user', async () => {
+    service.findActiveConcertIds.mockResolvedValue([concertId]);
+
+    const result = await myReservationsController.findActiveConcertIds(user);
+
+    expect(result).toEqual(ApiResponseDto.success([concertId]));
+    expect(service.findActiveConcertIds).toHaveBeenCalledWith(user);
   });
 
   it('lists admin reservation audit history', async () => {

@@ -56,7 +56,7 @@ function HistoryLogRow({ log }: { log: ReservationLog }) {
 
 function HistoryHeader({ children }: { children: string }) {
   return (
-    <th className="h-10 border-r border-b border-[#8f8f8f] px-2.5 font-semibold text-[20px] last:border-r-0">
+    <th className="h-10 border-r border-b border-table-border px-2.5 font-semibold text-[20px] last:border-r-0">
       {children}
     </th>
   )
@@ -64,7 +64,7 @@ function HistoryHeader({ children }: { children: string }) {
 
 function HistoryCell({ children }: { children: string }) {
   return (
-    <td className="h-8.75 border-r border-b border-[#8f8f8f] px-2.5 align-middle last:border-r-0">
+    <td className="h-8.75 border-r border-b border-table-border px-2.5 align-middle last:border-r-0">
       {children}
     </td>
   )
@@ -75,7 +75,7 @@ function HistoryStateRow({ children }: { children: string }) {
     <tr>
       <td
         colSpan={4}
-        className="h-13 border-b border-[#8f8f8f] px-2.5 text-muted-foreground"
+        className="h-13 border-b border-table-border px-2.5 text-muted-foreground"
       >
         {children}
       </td>

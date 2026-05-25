@@ -19,13 +19,13 @@ export function AdminStatsGrid({ stats }: AdminStatsGridProps) {
         value={stats.totalSeats ?? 0}
       />
       <StatCard
-        className="bg-[#08a98d]"
+        className="bg-reservation-success"
         icon={<MedalIcon aria-hidden />}
         label="Reserve"
         value={stats.reservedSeats ?? 0}
       />
       <StatCard
-        className="bg-[#ff5f62]"
+        className="bg-reservation-cancel"
         icon={<CircleXIcon aria-hidden />}
         label="Cancel"
         value={stats.cancelledCount ?? 0}

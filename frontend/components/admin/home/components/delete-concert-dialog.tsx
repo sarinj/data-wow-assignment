@@ -33,7 +33,7 @@ export function DeleteConcertDialog({
         showCloseButton={false}
         className="max-h-64 min-w-105.5 rounded-[8px] bg-card p-6 text-center shadow-lg sm:max-w-90 sm:px-6 sm:py-6"
       >
-        <div className="mx-auto flex items-center justify-centerbg-[#f24b4f] rounded-full">
+        <div className="mx-auto flex items-center justify-center rounded-full bg-danger">
           <CircleXIcon
             aria-hidden
             className="size-12 stroke-[2.4] text-white"
@@ -50,7 +50,7 @@ export function DeleteConcertDialog({
           <Button
             type="button"
             variant="outline"
-            className="h-12 px-4 py-3 rounded-lg border-[#d7d7d7] bg-card text-[16px] font-normal text-foreground hover:bg-muted"
+            className="h-12 rounded-lg border-panel-border bg-card px-4 py-3 text-[16px] font-normal text-foreground hover:bg-muted"
             disabled={isDeleting}
             onClick={onCancel}
           >
@@ -58,7 +58,7 @@ export function DeleteConcertDialog({
           </Button>
           <Button
             type="button"
-            className="h-12 px-4 py-3 rounded-lg bg-[#f24b4f] text-[16px] font-normal text-brand-foreground hover:bg-[#f24b4f]/90"
+            className="h-12 rounded-lg bg-danger px-4 py-3 text-[16px] font-normal text-brand-foreground hover:bg-danger/90"
             disabled={isDeleting}
             onClick={onConfirm}
           >

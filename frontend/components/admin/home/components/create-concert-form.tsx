@@ -48,9 +48,9 @@ export function CreateConcertForm({
   })
 
   return (
-    <Card className="min-w-0 gap-0 rounded-[5px] border border-[#d7d7d7] py-0 shadow-none ring-0">
+    <Card className="min-w-0 gap-0 rounded-[5px] border border-panel-border py-0 shadow-none ring-0">
       <CardHeader className="px-4 pt-5 pb-0 sm:px-6 md:px-7.5 md:pt-7.75">
-        <CardTitle className="border-b border-[#d7d7d7] pb-4 text-2xl font-bold leading-tight text-brand-action sm:text-[30px] md:pb-4.75">
+        <CardTitle className="border-b border-panel-border pb-4 text-2xl font-bold leading-tight text-brand-action sm:text-[30px] md:pb-4.75">
           Create
         </CardTitle>
       </CardHeader>

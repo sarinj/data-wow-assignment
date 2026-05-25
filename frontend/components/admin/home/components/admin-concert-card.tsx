@@ -17,9 +17,9 @@ export function AdminConcertCard({
   onDelete,
 }: AdminConcertCardProps) {
   return (
-    <Card className="min-w-0 gap-0 rounded-[8px] border border-[#d7d7d7] py-0 shadow-none ring-0">
+    <Card className="min-w-0 gap-0 rounded-[8px] border border-panel-border py-0 shadow-none ring-0">
       <CardHeader className="px-4 pt-5 pb-0 sm:px-6 md:px-7.5 md:pt-7.75">
-        <CardTitle className="border-b border-[#d7d7d7] pb-4 text-xl font-bold leading-tight text-brand-action sm:text-2xl md:pb-4.75">
+        <CardTitle className="border-b border-panel-border pb-4 text-xl font-bold leading-tight text-brand-action sm:text-2xl md:pb-4.75">
           {concert.name}
         </CardTitle>
       </CardHeader>
@@ -31,12 +31,12 @@ export function AdminConcertCard({
         <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-6.5 md:gap-5">
           <div className="flex items-center gap-3 text-lg text-foreground md:text-xl">
             <UserRoundIcon aria-hidden />
-            <span>{concert.totalSeats.toLocaleString()}</span>
+            <span>{concert.availableSeats.toLocaleString()}</span>
           </div>
 
           <Button
             type="button"
-            className="h-11 w-full rounded-[3px] bg-[#f24b4f] text-lg font-bold text-brand-foreground hover:bg-[#f24b4f]/90 sm:w-29.5"
+            className="h-11 w-full rounded-[3px] bg-danger text-lg font-bold text-brand-foreground hover:bg-danger/90 sm:w-29.5"
             disabled={isDeleting}
             onClick={onDelete}
           >

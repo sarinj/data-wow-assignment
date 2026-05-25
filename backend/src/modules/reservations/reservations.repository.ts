@@ -32,6 +32,20 @@ export class ReservationsRepository {
       .getManyAndCount()
   }
 
+  async findActiveConcertIdsByUser(userId: string): Promise<string[]> {
+    const rows = await this.repository
+      .createQueryBuilder("reservation")
+      .select("reservation.concert_id", "concertId")
+      .where("reservation.user_id = :userId", { userId })
+      .andWhere("reservation.status = :status", {
+        status: ReservationStatus.RESERVED,
+      })
+      .andWhere("reservation.cancelled_at IS NULL")
+      .getRawMany<{ concertId: string }>()
+
+    return rows.map((row) => row.concertId)
+  }
+
   findAllHistory(
     pagination: PaginationOptions,
   ): Promise<[ReservationLog[], number]> {

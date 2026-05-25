@@ -35,6 +35,14 @@ export async function listMyReservationsRequest(
   return response.data
 }
 
+export async function listActiveReservationConcertIdsRequest(): Promise<string[]> {
+  const response = await apiClient.get<ApiResponse<string[]>>(
+    "/me/reservations/active-concert-ids",
+  )
+
+  return unwrapApiData(response)
+}
+
 export async function listAdminReservationsRequest(
   params: PaginationParams = {},
 ): Promise<ApiResponse<ReservationLog[]>> {

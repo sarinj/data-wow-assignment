@@ -15,6 +15,11 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-action: var(--brand-action);
+  --color-panel-border: var(--panel-border);
+  --color-table-border: var(--table-border);
+  --color-danger: var(--danger);
+  --color-reservation-cancel: var(--reservation-cancel);
+  --color-reservation-success: var(--reservation-success);
   --color-access-page: var(--access-page);
   --color-auth-page: var(--auth-page);
   --color-auth-input: var(--auth-input);
@@ -62,6 +67,11 @@
   --brand: #087dac;
   --brand-foreground: #ffffff;
   --brand-action: #2196e6;
+  --panel-border: #d7d7d7;
+  --table-border: #8f8f8f;
+  --danger: #f24b4f;
+  --reservation-cancel: #ff5f62;
+  --reservation-success: #08a98d;
   --access-page: #f7f7f7;
   --auth-page: #fbfbfb;
   --auth-input: #9b9b9b;
