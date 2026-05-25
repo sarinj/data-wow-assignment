@@ -1,4 +1,4 @@
-# Data Wow Assignment Remake
+# Data Wow Assignment
 
 Concert ticket reservation app with a NestJS/PostgreSQL backend and a Next.js frontend.
 
@@ -28,6 +28,8 @@ npm run start:dev
 ```
 
 On macOS/Linux, use `cp .env.example .env` instead of `Copy-Item .env.example .env`.
+
+When running only the `postgres` service, run `npm run migration:run` manually after PostgreSQL is started. This creates the application tables.
 
 The API runs at `http://localhost:3001/api`.
 Swagger docs are available at `http://localhost:3001/api/docs`.
@@ -65,6 +67,8 @@ cd backend
 Copy-Item .env.example .env
 docker compose up -d --build
 ```
+
+In this mode, the API container runs database migrations on startup because `DB_MIGRATIONS_RUN` is set to `true` in `docker-compose.yml`.
 
 Then start the frontend separately with:
 
